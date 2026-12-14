@@ -1,0 +1,18 @@
+FROM jupyter/pyspark-notebook:latest
+
+USER root
+
+# Устанавливаем Python-зависимости
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install -r /tmp/requirements.txt
+
+# Копируем JAR-файлы для Kafka, S3/MinIO, ClickHouse и PostgreSQL
+COPY ./spark/jars /opt/spark/jars/
+
+# Формируем список дополнительных JAR-файлов для Spark
+RUN export SPARK_JARS=$(echo /opt/spark/jars/*.jar | tr ' ' ',') && \
+    echo "export SPARK_EXTRA_JARS=$SPARK_JARS" >> /etc/profile.d/spark_jars.sh
+
+USER jovyan
+
+HEALTHCHECK NONE

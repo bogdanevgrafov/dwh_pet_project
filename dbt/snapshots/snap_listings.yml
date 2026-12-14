@@ -1,0 +1,8 @@
+snapshots:
+  - name: snap_listings
+    relation: ref('stg_listing')      
+    config:
+      target_schema: dwh_snapshots    
+      unique_key: listing_id          
+      strategy: timestamp             
+      updated_at: updated_at

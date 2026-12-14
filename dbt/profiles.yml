@@ -1,0 +1,12 @@
+de1:
+  outputs:
+    dev:
+      type: postgres
+      host: postgres-src
+      user: postgres
+      password: postgres
+      port: 5432
+      dbname: mydb
+      schema: dwh
+      threads: 4
+  target: dev

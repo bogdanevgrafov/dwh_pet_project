@@ -1,0 +1,13 @@
+version 2:
+
+sources:
+  - name: apartments_service
+    schema: raw
+    tables:
+      - name: apartments
+      - name: users
+      - name: reviews
+      - name: listing
+      - name: phones
+      - name: contracts
+      - name: payments
