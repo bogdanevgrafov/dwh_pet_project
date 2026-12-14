@@ -1,0 +1,8 @@
+FROM apache/superset:latest
+
+USER root
+
+# Используем uv, который встроен в образ Superset:
+RUN uv pip install --python /app/.venv/bin/python --no-cache psycopg2-binary clickhouse-connect
+
+USER superset
